@@ -12,5 +12,7 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /manage
+Disallow: /login
 
 Sitemap: https://physicalmedia.thamara.co.uk/sitemap.xml

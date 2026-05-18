@@ -32,19 +32,19 @@ const Login = () => {
     <div className="min-h-screen bg-background flex items-center justify-center">
       <div className="w-full max-w-sm mx-auto p-8">
         <div className="text-center mb-8">
-          <img src={tkLogo} alt="TK" className="w-12 h-12 mx-auto mb-3 rounded-lg" />
+          <img src={tkLogo} alt="Thamara Kandabada Logo" className="w-12 h-12 mx-auto mb-3 rounded-lg" />
           <h1 className="font-display text-2xl font-bold text-foreground">Physical Media Vault</h1>
           <p className="text-muted-foreground text-sm mt-1">Owner access only</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <Label>Email</Label>
-            <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <Label htmlFor="login-email">Email</Label>
+            <Input id="login-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </div>
           <div>
-            <Label>Password</Label>
-            <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <Label htmlFor="login-password">Password</Label>
+            <Input id="login-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
           </div>
           <Button type="submit" className="w-full" disabled={loading}>
             {loading ? "Signing in..." : "Sign In"}

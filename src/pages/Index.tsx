@@ -195,6 +195,8 @@ const Index = () => {
           variant="outline"
           size="icon"
           onClick={() => setShowFilters(!showFilters)}
+          aria-label={showFilters ? "Hide filters" : "Show filters"}
+          aria-expanded={showFilters}
           className={activeFilterCount > 0 ? "border-gold text-gold" : ""}>
           
             <SlidersHorizontal className="w-4 h-4" />
@@ -229,7 +231,8 @@ const Index = () => {
               a.click();
               toast.success("Collection exported");
             }}
-            title="Export collection as CSV">
+            title="Export collection as CSV"
+            aria-label="Export collection as CSV">
             
                 <Download className="w-4 h-4" />
               </Button>
@@ -238,7 +241,8 @@ const Index = () => {
             size="icon"
             onClick={handleBackfillRuntime}
             disabled={backfilling}
-            title="Backfill runtime data from blu-ray.com">
+            title="Backfill runtime data from blu-ray.com"
+            aria-label="Backfill runtime data from blu-ray.com">
                 <RefreshCw className={`w-4 h-4 ${backfilling ? 'animate-spin' : ''}`} />
               </Button>
               <Button
@@ -409,6 +413,7 @@ const Index = () => {
             size="icon"
             className="h-8 w-8"
             disabled={currentPage <= 1}
+            aria-label="Previous page"
             onClick={() => { setCurrentPage((p) => p - 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
             
                 <ChevronLeft className="w-4 h-4" />
@@ -421,6 +426,7 @@ const Index = () => {
             size="icon"
             className="h-8 w-8"
             disabled={currentPage >= totalPages}
+            aria-label="Next page"
             onClick={() => { setCurrentPage((p) => p + 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
             
                 <ChevronRight className="w-4 h-4" />

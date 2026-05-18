@@ -23,7 +23,7 @@ export function AppHeader() {
       <div className="px-3 sm:px-6 lg:container flex items-center justify-between h-14 sm:h-16">
         <div className="flex items-center gap-2 sm:gap-6 min-w-0">
           <Link to="/" className="flex items-center gap-1.5 shrink-0">
-            <img src={tkLogo} alt="TK" className="w-5 h-5 sm:w-6 sm:h-6 rounded" />
+            <img src={tkLogo} alt="Thamara Kandabada Logo" className="w-5 h-5 sm:w-6 sm:h-6 rounded" />
             <span className="font-display text-base sm:text-xl font-bold hidden sm:inline">Physical Media Vault</span>
           </Link>
           <nav className="flex items-center gap-0.5 sm:gap-1">
@@ -53,7 +53,7 @@ export function AppHeader() {
                   Manage
                 </Button>
               </Link>
-              <Button variant="ghost" size="sm" onClick={signOut} className="text-muted-foreground h-8 sm:h-9 w-8 sm:w-9 p-0">
+              <Button variant="ghost" size="sm" onClick={signOut} aria-label="Sign out" className="text-muted-foreground h-8 sm:h-9 w-8 sm:w-9 p-0">
                 <LogOut className="w-4 h-4" />
               </Button>
             </>

@@ -204,6 +204,7 @@ const Wishlist = () => {
                 toast.success("Wishlist exported");
               }}
               title="Export wishlist as CSV"
+              aria-label="Export wishlist as CSV"
               disabled={!wishlist || wishlist.length === 0}
             >
               <Download className="w-4 h-4" />
@@ -387,12 +388,14 @@ function WishlistCard({
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`Open ${item.title || "wishlist item"} in new tab`}
             className="p-1.5 rounded-md text-muted-foreground hover:text-foreground transition-colors">
             
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <button
             onClick={onToggle}
+            aria-label={item.purchased ? `Mark ${item.title || "item"} as not purchased` : `Mark ${item.title || "item"} as purchased`}
             className={cn(
               "p-1.5 rounded-md transition-colors",
               item.purchased ?
@@ -405,6 +408,7 @@ function WishlistCard({
             </button>
             <button
             onClick={onDelete}
+            aria-label={`Delete ${item.title || "wishlist item"}`}
             className="p-1.5 rounded-md text-muted-foreground hover:text-destructive transition-colors opacity-0 group-hover:opacity-100 ml-auto">
             
               <Trash2 className="w-3.5 h-3.5" />
