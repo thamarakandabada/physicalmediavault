@@ -42,7 +42,7 @@ function StatCard({
     <div className="bg-card border border-border rounded-lg p-5">
       <div className="flex items-center gap-2 mb-4">
         <Icon className={`w-4 h-4 ${accentClass}`} />
-        <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">{title}</h3>
+        <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">{title}</h2>
       </div>
 
       {top ? (
@@ -99,7 +99,7 @@ function DirectorTiles({ items }: { items: StatBreakdown[] }) {
     <div className="bg-card border border-border rounded-lg p-4 sm:p-5">
       <div className="flex items-center gap-2 mb-1">
         <Film className="w-4 h-4 text-gold" />
-        <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Top Directors</h3>
+        <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Top Directors</h2>
       </div>
       <p className="text-xs text-muted-foreground mb-3 sm:mb-4">
         {items.length} with 2+ titles — sized by count
@@ -154,7 +154,7 @@ function DecadeChart({ data }: { data: StatBreakdown[] }) {
     <div className="bg-card border border-border rounded-lg p-5 col-span-1 md:col-span-2">
       <div className="flex items-center gap-2 mb-4">
         <BarChart3 className="w-4 h-4 text-gold" />
-        <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Titles by Decade</h3>
+        <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Titles by Decade</h2>
       </div>
       <div className="h-72">
         <ResponsiveContainer width="100%" height="100%">
@@ -375,9 +375,9 @@ function PublisherPackageSankey({ titles }: { titles: { publisher?: string | nul
     <div className="bg-card border border-border rounded-lg p-5">
       <div className="flex items-center gap-2 mb-4">
         <BarChart3 className="w-4 h-4 text-gold" />
-        <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
+        <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
           Publisher → Package Type
-        </h3>
+        </h2>
         <span className="text-xs text-muted-foreground ml-auto">Top 10 publishers · top-level titles only</span>
       </div>
       <div className="h-[400px]">
@@ -546,7 +546,7 @@ const Stats = () => {
               <div className="bg-card border border-border rounded-lg p-5">
                 <div className="flex items-center gap-2 mb-4">
                   <Clock className="w-4 h-4 text-gold" />
-                  <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Runtime Extremes</h3>
+                  <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Runtime Extremes</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {stats.longest && (

@@ -79,12 +79,14 @@ export function TitleCard({ title, isOwner, onEdit, onDelete }: TitleCardProps) 
               <>
                 <button
                   onClick={(e) => { e.stopPropagation(); onEdit?.(title); }}
+                  aria-label={`Edit ${title.title}`}
                   className="p-2 rounded-md text-muted-foreground hover:text-gold transition-colors opacity-0 group-hover:opacity-100"
                 >
                   <Pencil className="w-4 h-4" />
                 </button>
                 <button
                   onClick={(e) => { e.stopPropagation(); onDelete?.(title.id); }}
+                  aria-label={`Delete ${title.title}`}
                   className="p-2 rounded-md text-muted-foreground hover:text-destructive transition-colors opacity-0 group-hover:opacity-100"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -94,6 +96,8 @@ export function TitleCard({ title, isOwner, onEdit, onDelete }: TitleCardProps) 
             {hasChildren && (
               <button
                 onClick={(e) => { e.stopPropagation(); setExpanded(!expanded); }}
+                aria-label={expanded ? `Collapse ${title.title}` : `Expand ${title.title}`}
+                aria-expanded={expanded}
                 className="p-2 rounded-md text-muted-foreground hover:text-foreground transition-colors"
               >
                 <ChevronDown className={cn("w-4 h-4 transition-transform", expanded && "rotate-180")} />
@@ -142,12 +146,14 @@ export function TitleCard({ title, isOwner, onEdit, onDelete }: TitleCardProps) 
                   <div className="flex items-center gap-1 shrink-0 opacity-0 group-hover/child:opacity-100">
                     <button
                       onClick={() => onEdit?.({ ...child, children: [] })}
+                      aria-label={`Edit ${child.title}`}
                       className="p-1.5 rounded-md text-muted-foreground hover:text-gold transition-colors"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
                     <button
                       onClick={() => onDelete?.(child.id)}
+                      aria-label={`Delete ${child.title}`}
                       className="p-1.5 rounded-md text-muted-foreground hover:text-destructive transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
