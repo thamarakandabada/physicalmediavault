@@ -93,18 +93,18 @@ const Colophon = () => {
             <ExtLink href="https://fonts.adobe.com">Adobe Fonts</ExtLink>:{" "}
             <ExtLink href="https://fonts.adobe.com/fonts/rig-sans">Rig Sans</ExtLink>{" "}
             for all UI text and headings, and{" "}
-            <ExtLink href="https://fonts.adobe.com/fonts/big-caslon">Big Caslon</ExtLink>{" "}
+            <ExtLink href="https://fonts.adobe.com/fonts/maiola">Maiola</ExtLink>{" "}
             in italics for the loading screen quote. Rig Sans's clean geometry complements the
-            grid-based card layouts, while Big Caslon adds a cinematic, literary quality to the
+            grid-based card layouts, while Maiola adds a cinematic, literary quality to the
             initial experience.
           </p>
           <div className="bg-card border border-border rounded-lg p-6 space-y-3">
             <p className="font-display text-2xl">The quick brown fox — Rig Sans 700</p>
             <p className="text-lg">The quick brown fox jumps over the lazy dog — Rig Sans 400</p>
-            <p style={{ fontFamily: "'big-caslon-fb', Georgia, serif", fontStyle: "italic" }} className="text-xl text-muted-foreground">
-              "The quick brown fox" — Big Caslon Italic
+            <p style={{ fontFamily: "'maiola', Georgia, serif", fontStyle: "italic" }} className="text-xl text-muted-foreground">
+              "The quick brown fox" — Maiola Italic
             </p>
-            <p className="text-sm text-muted-foreground font-mono">font-family: 'rig-sans' / 'big-caslon-fb'</p>
+            <p className="text-sm text-muted-foreground font-mono">font-family: 'rig-sans' / 'maiola'</p>
           </div>
         </section>
 
