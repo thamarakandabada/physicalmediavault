@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, Fragment } from "react";
 import { useTitlesGrouped, useDeleteTitle, type TitleWithChildren, type Title } from "@/hooks/useTitles";
 import { useAuth } from "@/hooks/useAuth";
 import { PageMeta } from "@/components/PageMeta";
@@ -91,16 +91,14 @@ const Collections = () => {
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-8 max-w-6xl mx-auto">
           {collections.map((t) => (
-            <>
+            <Fragment key={t.id}>
               <CollectionCard
-                key={t.id}
                 collection={t}
                 expanded={expandedId === t.id}
                 onToggle={() => setExpandedId(expandedId === t.id ? null : t.id)}
               />
               {expandedId === t.id && (
                 <CollectionExpandedPanel
-                  key={`${t.id}-panel`}
                   collection={t}
                   isOwner={!!user}
                   onEdit={handleEdit}
@@ -108,7 +106,7 @@ const Collections = () => {
                   onClose={() => setExpandedId(null)}
                 />
               )}
-            </>
+            </Fragment>
           ))}
         </div>
       )}
