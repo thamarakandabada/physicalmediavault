@@ -1,5 +1,7 @@
 // Fetches Letterboxd RSS feed for a given user and returns a list of recently
 // watched films (title + year). RSS only contains the ~50 most recent activities.
+import { createClient } from "npm:@supabase/supabase-js@2";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":

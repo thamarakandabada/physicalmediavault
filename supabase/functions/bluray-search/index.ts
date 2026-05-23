@@ -117,6 +117,21 @@ serve(async (req) => {
         });
       }
 
+      // SSRF guard: only allow blu-ray.com over https
+      try {
+        const parsed = new URL(url);
+        const allowedHosts = ['www.blu-ray.com', 'blu-ray.com'];
+        if (parsed.protocol !== 'https:' || !allowedHosts.includes(parsed.hostname)) {
+          return new Response(JSON.stringify({ success: false, error: 'Invalid URL' }), {
+            status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          });
+        }
+      } catch {
+        return new Response(JSON.stringify({ success: false, error: 'Invalid URL' }), {
+          status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
       console.log('Scraping detail URL via Firecrawl:', url);
 
       const response = await fetch('https://api.firecrawl.dev/v1/scrape', {
