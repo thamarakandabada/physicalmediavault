@@ -7,6 +7,7 @@ import tkLogo from "@/assets/tk-logo.png";
 
 const NAV_ITEMS = [
   { path: "/alphabetical", label: "A–Z" },
+  { path: "/collections", label: "Collections" },
   { path: "/criterion", label: "Criterion" },
   { path: "/stats", label: "Stats" },
   { path: "/wishlist", label: "Wishlist" },
