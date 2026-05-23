@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { useTitlesGrouped, useDeleteTitle, type TitleWithChildren, type Title } from "@/hooks/useTitles";
 import { useAuth } from "@/hooks/useAuth";
 import { PageMeta } from "@/components/PageMeta";
-import { TitleCard } from "@/components/TitleCard";
+import { CollectionCard } from "@/components/CollectionCard";
 import { TitleFormDialog } from "@/components/TitleFormDialog";
 import { Input } from "@/components/ui/input";
 import { Layers, Search } from "lucide-react";
@@ -87,11 +87,11 @@ const Collections = () => {
       ) : collections.length === 0 ? (
         <p className="text-center text-muted-foreground">No collections found.</p>
       ) : (
-        <div className="space-y-3 max-w-4xl mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-8 max-w-6xl mx-auto">
           {collections.map((t) => (
-            <TitleCard
+            <CollectionCard
               key={t.id}
-              title={t}
+              collection={t}
               isOwner={!!user}
               onEdit={handleEdit}
               onDelete={handleDelete}
