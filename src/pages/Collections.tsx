@@ -1,8 +1,9 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, Fragment } from "react";
 import { useTitlesGrouped, useDeleteTitle, type TitleWithChildren, type Title } from "@/hooks/useTitles";
 import { useAuth } from "@/hooks/useAuth";
 import { PageMeta } from "@/components/PageMeta";
 import { CollectionCard } from "@/components/CollectionCard";
+import { CollectionExpandedPanel } from "@/components/CollectionExpandedPanel";
 import { TitleFormDialog } from "@/components/TitleFormDialog";
 import { Input } from "@/components/ui/input";
 import { Layers, Search } from "lucide-react";
@@ -18,6 +19,7 @@ const Collections = () => {
   const [editTitle, setEditTitle] = useState<Title | null>(null);
   const [editHasChildren, setEditHasChildren] = useState(false);
   const [parentId, setParentId] = useState<string | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const collections = useMemo(() => {
     return titles
@@ -89,13 +91,22 @@ const Collections = () => {
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-8 max-w-6xl mx-auto">
           {collections.map((t) => (
-            <CollectionCard
-              key={t.id}
-              collection={t}
-              isOwner={!!user}
-              onEdit={handleEdit}
-              onDelete={handleDelete}
-            />
+            <Fragment key={t.id}>
+              <CollectionCard
+                collection={t}
+                expanded={expandedId === t.id}
+                onToggle={() => setExpandedId(expandedId === t.id ? null : t.id)}
+              />
+              {expandedId === t.id && (
+                <CollectionExpandedPanel
+                  collection={t}
+                  isOwner={!!user}
+                  onEdit={handleEdit}
+                  onDelete={handleDelete}
+                  onClose={() => setExpandedId(null)}
+                />
+              )}
+            </Fragment>
           ))}
         </div>
       )}
