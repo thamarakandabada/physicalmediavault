@@ -3,6 +3,7 @@ import { useTitlesGrouped, useDeleteTitle, type TitleWithChildren, type Title } 
 import { useAuth } from "@/hooks/useAuth";
 import { PageMeta } from "@/components/PageMeta";
 import { CollectionCard } from "@/components/CollectionCard";
+import { CollectionExpandedPanel } from "@/components/CollectionExpandedPanel";
 import { TitleFormDialog } from "@/components/TitleFormDialog";
 import { Input } from "@/components/ui/input";
 import { Layers, Search } from "lucide-react";
@@ -18,6 +19,7 @@ const Collections = () => {
   const [editTitle, setEditTitle] = useState<Title | null>(null);
   const [editHasChildren, setEditHasChildren] = useState(false);
   const [parentId, setParentId] = useState<string | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const collections = useMemo(() => {
     return titles
