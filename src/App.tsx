@@ -9,6 +9,7 @@ import { AppLayout } from "@/components/AppLayout";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 import Alphabetical from "./pages/Alphabetical";
+import Collections from "./pages/Collections";
 import Criterion from "./pages/Criterion";
 import Stats from "./pages/Stats";
 import Wishlist from "./pages/Wishlist";
@@ -33,6 +34,7 @@ const App = () => (
               <Route element={<AppLayout />}>
                 <Route path="/" element={<Index />} />
                 <Route path="/alphabetical" element={<Alphabetical />} />
+                <Route path="/collections" element={<Collections />} />
                 <Route path="/criterion" element={<Criterion />} />
                 <Route path="/stats" element={<Stats />} />
                 <Route path="/wishlist" element={<Wishlist />} />
