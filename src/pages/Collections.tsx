@@ -91,13 +91,24 @@ const Collections = () => {
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-8 max-w-6xl mx-auto">
           {collections.map((t) => (
-            <CollectionCard
-              key={t.id}
-              collection={t}
-              isOwner={!!user}
-              onEdit={handleEdit}
-              onDelete={handleDelete}
-            />
+            <>
+              <CollectionCard
+                key={t.id}
+                collection={t}
+                expanded={expandedId === t.id}
+                onToggle={() => setExpandedId(expandedId === t.id ? null : t.id)}
+              />
+              {expandedId === t.id && (
+                <CollectionExpandedPanel
+                  key={`${t.id}-panel`}
+                  collection={t}
+                  isOwner={!!user}
+                  onEdit={handleEdit}
+                  onDelete={handleDelete}
+                  onClose={() => setExpandedId(null)}
+                />
+              )}
+            </>
           ))}
         </div>
       )}
