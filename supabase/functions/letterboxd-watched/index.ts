@@ -1,5 +1,7 @@
 // Fetches Letterboxd RSS feed for a given user and returns a list of recently
 // watched films (title + year). RSS only contains the ~50 most recent activities.
+import { createClient } from "npm:@supabase/supabase-js@2";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -81,6 +83,29 @@ Deno.serve(async (req) => {
   }
 
   try {
+    // Require an authenticated caller — sync is owner-only on the client.
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader?.startsWith("Bearer ")) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const supabaseClient = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_ANON_KEY")!,
+      { global: { headers: { Authorization: authHeader } } },
+    );
+    const { data: { user }, error: authError } = await supabaseClient.auth.getUser(
+      authHeader.replace("Bearer ", ""),
+    );
+    if (authError || !user) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const url = new URL(req.url);
     const username = (url.searchParams.get("username") || DEFAULT_USERNAME).trim();
 
@@ -101,12 +126,8 @@ Deno.serve(async (req) => {
     });
 
     if (!res.ok) {
-      const body = await res.text();
       return new Response(
-        JSON.stringify({
-          error: `Letterboxd returned ${res.status}`,
-          detail: body.slice(0, 200),
-        }),
+        JSON.stringify({ error: `Letterboxd returned ${res.status}` }),
         {
           status: 502,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
