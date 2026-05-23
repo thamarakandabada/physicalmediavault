@@ -104,7 +104,7 @@ const Collections = () => {
         <TitleFormDialog
           open={formOpen}
           onOpenChange={setFormOpen}
-          title={editTitle}
+          editTitle={editTitle}
           parentId={parentId}
           hasChildren={editHasChildren}
         />
