@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 import tkLogo from "@/assets/tk-logo.png";
 
 const NAV_ITEMS = [
-  { path: "/", label: "Collection" },
   { path: "/alphabetical", label: "A–Z" },
   { path: "/criterion", label: "Criterion" },
   { path: "/stats", label: "Stats" },
