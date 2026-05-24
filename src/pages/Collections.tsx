@@ -57,20 +57,12 @@ const Collections = () => {
         description="Browse box sets and multi-disc collections in the vault, with expandable leaves revealing each disc."
         path="/collections"
       />
-      <div className="text-center mb-10">
-        <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-2 inline-flex items-center justify-center gap-2">
-          <Layers className="w-8 h-8 md:w-10 md:h-10 text-gold" />
-          <span><span className="text-gold">Collections</span></span>
-        </h1>
-        <p className="text-muted-foreground text-base max-w-lg mx-auto">
-          Box sets and multi-disc collections. Click a tile to expand and reveal the individual discs inside.
-        </p>
-        <div className="flex items-center justify-center gap-6 mt-5 text-sm flex-wrap">
-          <span className="text-muted-foreground">{collections.length} {collections.length === 1 ? "collection" : "collections"}</span>
-          <span className="text-border opacity-50">•</span>
-          <span className="text-muted-foreground/60">{totalDiscs} discs</span>
-        </div>
-      </div>
+      <h1 className="font-display text-3xl font-bold text-foreground mb-2">
+        <span className="text-gold">Collections</span>
+      </h1>
+      <p className="text-muted-foreground mb-8">
+        Box sets and multi-disc collections — click a tile to reveal the individual discs inside.
+      </p>
 
       <div className="max-w-3xl mx-auto mb-6">
         <div className="relative">
