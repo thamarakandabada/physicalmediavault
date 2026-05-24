@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Personal site overrides (see src/config/site.example.ts and README "Personalization")
+src/config/site.ts
+public/site-logo.png
+public/favicon.png
+src/assets/tk-logo.png

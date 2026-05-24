@@ -3,7 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { LogIn, LogOut, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
-import tkLogo from "@/assets/tk-logo.png";
+import { SITE_CONFIG } from "@/config/site";
 
 const NAV_ITEMS = [
   { path: "/alphabetical", label: "A–Z" },
@@ -23,8 +23,8 @@ export function AppHeader() {
       <div className="px-3 sm:px-6 lg:container flex items-center justify-between h-14 sm:h-16">
         <div className="flex items-center gap-2 sm:gap-6 min-w-0">
           <Link to="/" className="flex items-center gap-1.5 shrink-0">
-            <img src={tkLogo} alt="Thamara Kandabada Logo" className="w-5 h-5 sm:w-6 sm:h-6 rounded" />
-            <span className="font-display text-base sm:text-xl font-bold hidden sm:inline">Physical Media Vault</span>
+            <img src={SITE_CONFIG.logoUrl} alt={`${SITE_CONFIG.brandName} logo`} className="w-5 h-5 sm:w-6 sm:h-6 rounded" />
+            <span className="font-display text-base sm:text-xl font-bold hidden sm:inline">{SITE_CONFIG.brandName}</span>
           </Link>
           <nav className="flex items-center gap-0.5 sm:gap-1">
               {NAV_ITEMS.map((item) => (

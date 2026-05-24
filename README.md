@@ -183,6 +183,26 @@ supabase/
 ├── migrations/      # Database schema migrations
 ```
 
+## Personalization
+
+Branding (footer copy, owner name + bio, footer links, GitHub repo URL, header logo) lives in a single config file. To customize:
+
+```bash
+cp src/config/site.example.ts src/config/site.ts
+# then edit src/config/site.ts with your own name, links, etc.
+```
+
+`src/config/site.ts` is gitignored, so your personal details never end up in source control.
+
+To swap the **logo** and **favicon**, drop your own files into `public/` (they're also gitignored):
+
+```bash
+cp your-logo.png   public/site-logo.png
+cp your-favicon.png public/favicon.png
+```
+
+If you don't provide your own, the app falls back to the placeholder assets shipped in `public/` (`site-logo.example.svg`, `favicon.example.svg`).
+
 ## Data Privacy
 
 Your personal collection data is stored securely in the database and is **not** included in this repository. Only the source code, configuration, and database schema (table structure) are committed to version control.
