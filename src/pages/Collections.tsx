@@ -64,7 +64,7 @@ const Collections = () => {
         Box sets and multi-disc collections — click a tile to reveal the individual discs inside.
       </p>
 
-      <div className="max-w-3xl mx-auto mb-6">
+      <div className="mb-6">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
@@ -81,7 +81,7 @@ const Collections = () => {
       ) : collections.length === 0 ? (
         <p className="text-center text-muted-foreground">No collections found.</p>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-8">
           {collections.map((t) => (
             <Fragment key={t.id}>
               <CollectionCard
