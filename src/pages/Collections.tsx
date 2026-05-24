@@ -6,7 +6,7 @@ import { CollectionCard } from "@/components/CollectionCard";
 import { CollectionExpandedPanel } from "@/components/CollectionExpandedPanel";
 import { TitleFormDialog } from "@/components/TitleFormDialog";
 import { Input } from "@/components/ui/input";
-import { Layers, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { toast } from "sonner";
 import { sortableTitle } from "@/lib/utils";
 
@@ -32,7 +32,7 @@ const Collections = () => {
       .sort((a, b) => sortableTitle(a.title).localeCompare(sortableTitle(b.title)));
   }, [titles, search]);
 
-  const totalDiscs = collections.reduce((sum, c) => sum + c.children.length, 0);
+  
 
   const handleEdit = (title: TitleWithChildren) => {
     setEditTitle(title);
