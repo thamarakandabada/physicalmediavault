@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["Cascadia Mono", "ui-monospace", "SFMono-Regular", "monospace"],
-        sans: ["Cascadia Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+        display: ["rig-sans", "system-ui", "sans-serif"],
+        sans: ["rig-sans", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",

@@ -65,23 +65,23 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Cascadia Mono', ui-monospace, SFMono-Regular, monospace;
+    font-family: 'rig-sans', system-ui, sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Cascadia Mono', ui-monospace, SFMono-Regular, monospace;
+    font-family: 'rig-sans', system-ui, sans-serif;
     font-weight: 700;
   }
 }
 
 @layer utilities {
   .font-display {
-    font-family: 'Cascadia Mono', ui-monospace, SFMono-Regular, monospace;
+    font-family: 'rig-sans', system-ui, sans-serif;
     font-weight: 700;
   }
 
   .font-body {
-    font-family: 'Cascadia Mono', ui-monospace, SFMono-Regular, monospace;
+    font-family: 'rig-sans', system-ui, sans-serif;
   }
 
   .text-gold {
