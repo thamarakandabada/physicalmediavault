@@ -16,8 +16,7 @@ export const SITE_CONFIG = {
   ownerLogoAlt: "Thamara Kandabada Logo",
 
   footerLinks: [
-    { label: "Digital Garden", href: "https://thamara.co.uk/garden" },
-    { label: "Say Hello", href: "https://thamara.co.uk/contact/" },
+    { label: "Say Hello", href: "https://thamara.co.uk/hello" },
   ] as { label: string; href: string }[],
 
   githubRepo: "https://github.com/thamarakandabada/physicalmediavault",
