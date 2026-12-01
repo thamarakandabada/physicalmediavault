@@ -89,22 +89,13 @@ const Colophon = () => {
         <section className="space-y-4">
           <h2 className="text-xl font-display">Typography</h2>
           <p className="text-muted-foreground leading-relaxed">
-            The interface pairs two typefaces from{" "}
-            <ExtLink href="https://fonts.adobe.com">Adobe Fonts</ExtLink>:{" "}
-            <ExtLink href="https://fonts.adobe.com/fonts/rig-sans">Rig Sans</ExtLink>{" "}
-            for all UI text and headings, and{" "}
-            <ExtLink href="https://fonts.adobe.com/fonts/maiola">Maiola</ExtLink>{" "}
-            in italics for the loading screen quote. Rig Sans's clean geometry complements the
-            grid-based card layouts, while Maiola adds a cinematic, literary quality to the
-            initial experience.
+            The interface uses your device's native system font stack — San Francisco on Apple
+            devices, Segoe UI on Windows and Roboto on Android — for fast loading and a familiar feel.
           </p>
           <div className="bg-card border border-border rounded-lg p-6 space-y-3">
-            <p className="font-display text-2xl">The quick brown fox — Rig Sans 700</p>
-            <p className="text-lg">The quick brown fox jumps over the lazy dog — Rig Sans 400</p>
-            <p style={{ fontFamily: "'maiola', Georgia, serif", fontStyle: "italic" }} className="text-xl text-muted-foreground">
-              "The quick brown fox" — Maiola Italic
-            </p>
-            <p className="text-sm text-muted-foreground font-mono">font-family: 'rig-sans' / 'maiola'</p>
+            <p className="font-display text-2xl">The quick brown fox — Bold</p>
+            <p className="text-lg">The quick brown fox jumps over the lazy dog — Regular</p>
+            <p className="text-sm text-muted-foreground font-mono">font-family: system-ui, -apple-system, sans-serif</p>
           </div>
         </section>
 
