@@ -14,15 +14,14 @@ const STACK_ITEMS = [
 ];
 
 const COLOURS = [
-  { name: "Background", swatch: "bg-background", hex: "#101519" },
-  { name: "Card", swatch: "bg-card", hex: "#181D23" },
-  { name: "Surface", swatch: "bg-surface-elevated", hex: "#1C2129" },
-  { name: "Border", swatch: "bg-border", hex: "#262C33" },
-  { name: "Primary", swatch: "bg-primary", hex: "#00E054" },
-  { name: "Orange", swatch: "bg-lb-orange", hex: "#FF8000" },
-  { name: "Destructive", swatch: "bg-destructive", hex: "#E03E3E" },
-  { name: "Foreground", swatch: "bg-foreground", hex: "#D8DCE0" },
-  { name: "Muted", swatch: "bg-muted-foreground", hex: "#737A80" },
+  { name: "Background", swatch: "bg-background", hex: "#16213E" },
+  { name: "Card", swatch: "bg-card", hex: "#161B22" },
+  { name: "Surface", swatch: "bg-surface-elevated", hex: "#21262D" },
+  { name: "Border", swatch: "bg-destructive", hex: "#E94560" },
+  { name: "Accent", swatch: "bg-primary", hex: "#4DA8DA" },
+  { name: "Alt Accent", swatch: "bg-tv", hex: "#533483" },
+  { name: "Foreground", swatch: "bg-foreground", hex: "#CBD5E1" },
+  { name: "Muted", swatch: "bg-muted-foreground", hex: "#94A3B8" },
 ];
 
 const BADGE_COLOURS = [
@@ -71,10 +70,11 @@ const Colophon = () => {
         <section className="space-y-4">
           <h2 className="text-xl font-display">Design Philosophy</h2>
           <p className="text-muted-foreground leading-relaxed">
-            The interface takes heavy inspiration from{" "}
-            <ExtLink href="https://letterboxd.com">Letterboxd</ExtLink> — a dark, cinematic
-            aesthetic designed for browsing media. The palette is intentionally muted and cool-toned,
-            letting cover art provide the visual interest while the chrome stays out of the way.
+            The interface shares its colour palette and typography with my personal website — a deep
+            navy canvas (<span className="text-foreground font-mono text-sm">#16213E</span>) paired
+            with darker slate surfaces, crimson-rose rules, and a sky-blue accent (
+            <span className="text-primary font-mono text-sm">#4DA8DA</span>) for active states and
+            highlights.
           </p>
           <p className="text-muted-foreground leading-relaxed">
             A single green accent (<span className="text-primary font-mono text-sm">#00E054</span>)
@@ -89,13 +89,15 @@ const Colophon = () => {
         <section className="space-y-4">
           <h2 className="text-xl font-display">Typography</h2>
           <p className="text-muted-foreground leading-relaxed">
-            The interface uses your device's native system font stack — San Francisco on Apple
-            devices, Segoe UI on Windows and Roboto on Android — for fast loading and a familiar feel.
+            Headings are set in <ExtLink href="https://www.fontshare.com/fonts/erode">Erode Variable</ExtLink>{" "}
+            (weight 600) and body copy in{" "}
+            <ExtLink href="https://www.fontshare.com/fonts/plein">Plein Variable</ExtLink> (weight 400),
+            self-hosted from Fontshare.
           </p>
           <div className="bg-card border border-border rounded-lg p-6 space-y-3">
-            <p className="font-display text-2xl">The quick brown fox — Bold</p>
-            <p className="text-lg">The quick brown fox jumps over the lazy dog — Regular</p>
-            <p className="text-sm text-muted-foreground font-mono">font-family: system-ui, -apple-system, sans-serif</p>
+            <p className="font-display text-2xl">The quick brown fox — Erode Variable (600)</p>
+            <p className="text-lg">The quick brown fox jumps over the lazy dog — Plein Variable (400)</p>
+            <p className="text-sm text-muted-foreground font-mono">Headings: Erode-Variable · Body: Plein-Variable</p>
           </div>
         </section>
 
