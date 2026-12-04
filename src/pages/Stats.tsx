@@ -82,14 +82,14 @@ function StatCard({
 }
 
 const DIRECTOR_PALETTE = [
-  { bg: "hsl(201, 66%, 58%)", text: "hsl(215, 21%, 11%)" },    // Sky accent
-  { bg: "hsl(350, 79%, 59%)", text: "hsl(0, 0%, 98%)" },       // Crimson rose
-  { bg: "hsl(264, 43%, 46%)", text: "hsl(0, 0%, 98%)" },       // Deep violet
-  { bg: "hsl(180, 50%, 42%)", text: "hsl(215, 21%, 11%)" },    // Teal
-  { bg: "hsl(30, 90%, 52%)", text: "hsl(215, 21%, 11%)" },     // Amber
-  { bg: "hsl(330, 60%, 52%)", text: "hsl(0, 0%, 98%)" },       // Rose
-  { bg: "hsl(220, 65%, 58%)", text: "hsl(0, 0%, 98%)" },       // Periwinkle
-  { bg: "hsl(150, 55%, 45%)", text: "hsl(215, 21%, 11%)" },    // Mint
+  { bg: "hsl(145, 100%, 44%)", text: "hsl(210, 20%, 7%)" },   // Letterboxd green
+  { bg: "hsl(200, 70%, 45%)", text: "hsl(210, 20%, 98%)" },    // Blue
+  { bg: "hsl(30, 90%, 52%)", text: "hsl(210, 20%, 7%)" },      // Orange
+  { bg: "hsl(340, 65%, 50%)", text: "hsl(0, 0%, 98%)" },       // Pink/red
+  { bg: "hsl(270, 50%, 55%)", text: "hsl(0, 0%, 98%)" },       // Purple
+  { bg: "hsl(50, 85%, 50%)", text: "hsl(210, 20%, 7%)" },      // Yellow
+  { bg: "hsl(170, 60%, 40%)", text: "hsl(210, 20%, 98%)" },    // Teal
+  { bg: "hsl(15, 75%, 50%)", text: "hsl(0, 0%, 98%)" },        // Burnt orange
 ];
 
 function DirectorTiles({ items }: { items: StatBreakdown[] }) {
@@ -149,7 +149,7 @@ function HeadlineStat({ label, value, icon: Icon, sublabel }: { label: string; v
 
 function DecadeChart({ data }: { data: StatBreakdown[] }) {
   const sorted = [...data].sort((a, b) => a.label.localeCompare(b.label));
-  const ACCENT = "hsl(201, 66%, 58%)";
+  const ACCENT = "hsl(145, 100%, 44%)";
   return (
     <div className="bg-card border border-border rounded-lg p-5 col-span-1 md:col-span-2">
       <div className="flex items-center gap-2 mb-4">
@@ -159,16 +159,16 @@ function DecadeChart({ data }: { data: StatBreakdown[] }) {
       <div className="h-72">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={sorted} margin={{ top: 20, right: 8, bottom: 4, left: 8 }}>
-            <XAxis dataKey="label" tick={{ fill: 'hsl(215, 20%, 65%)', fontSize: 12 }} axisLine={false} tickLine={false} />
-            <YAxis tick={{ fill: 'hsl(215, 20%, 65%)', fontSize: 12 }} axisLine={false} tickLine={false} allowDecimals={false} />
+            <XAxis dataKey="label" tick={{ fill: 'hsl(210, 8%, 50%)', fontSize: 12 }} axisLine={false} tickLine={false} />
+            <YAxis tick={{ fill: 'hsl(210, 8%, 50%)', fontSize: 12 }} axisLine={false} tickLine={false} allowDecimals={false} />
             <Tooltip
-              contentStyle={{ backgroundColor: 'hsl(215, 21%, 11%)', border: '1px solid hsla(350, 79%, 59%, 0.32)', borderRadius: 4, color: 'hsl(213, 27%, 84%)' }}
-              labelStyle={{ color: 'hsl(213, 27%, 84%)' }}
-              itemStyle={{ color: 'hsl(213, 27%, 84%)' }}
-              cursor={{ fill: 'hsl(215, 15%, 15%)' }}
+              contentStyle={{ backgroundColor: 'hsl(210, 18%, 11%)', border: '1px solid hsl(210, 14%, 20%)', borderRadius: 8, color: 'hsl(210, 10%, 88%)' }}
+              labelStyle={{ color: 'hsl(210, 10%, 88%)' }}
+              itemStyle={{ color: 'hsl(210, 10%, 88%)' }}
+              cursor={{ fill: 'hsl(210, 14%, 16%)' }}
               formatter={(value: number) => [`${value} title${value !== 1 ? 's' : ''}`, 'Count']}
             />
-            <Bar dataKey="count" radius={[4, 4, 0, 0]} label={{ position: 'top', fill: 'hsl(215, 20%, 65%)', fontSize: 11 }}>
+            <Bar dataKey="count" radius={[4, 4, 0, 0]} label={{ position: 'top', fill: 'hsl(210, 8%, 50%)', fontSize: 11 }}>
               {sorted.map((_, i) => (
                 <Cell key={i} fill={ACCENT} fillOpacity={0.85} />
               ))}
@@ -181,14 +181,14 @@ function DecadeChart({ data }: { data: StatBreakdown[] }) {
 }
 
 const PIE_COLORS = [
-  "hsl(201, 66%, 58%)",
-  "hsl(350, 79%, 59%)",
-  "hsl(264, 43%, 46%)",
-  "hsl(180, 50%, 42%)",
+  "hsl(145, 100%, 44%)",
+  "hsl(200, 70%, 45%)",
   "hsl(30, 90%, 52%)",
-  "hsl(330, 60%, 52%)",
-  "hsl(220, 65%, 58%)",
-  "hsl(150, 55%, 45%)",
+  "hsl(340, 65%, 50%)",
+  "hsl(270, 50%, 55%)",
+  "hsl(50, 85%, 50%)",
+  "hsl(170, 60%, 40%)",
+  "hsl(15, 75%, 50%)",
 ];
 
 function PieBreakdown({ data }: { data: StatBreakdown[] }) {
@@ -206,16 +206,16 @@ function PieBreakdown({ data }: { data: StatBreakdown[] }) {
               outerRadius="80%"
               innerRadius="30%"
               strokeWidth={1}
-              stroke="hsl(215, 21%, 11%)"
+              stroke="hsl(210, 18%, 11%)"
             >
               {data.map((_, i) => (
                 <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} fillOpacity={0.85} />
               ))}
             </Pie>
             <Tooltip
-              contentStyle={{ backgroundColor: 'hsl(215, 21%, 11%)', border: '1px solid hsla(350, 79%, 59%, 0.32)', borderRadius: 4, color: 'hsl(213, 27%, 84%)' }}
-              labelStyle={{ color: 'hsl(213, 27%, 84%)' }}
-              itemStyle={{ color: 'hsl(213, 27%, 84%)' }}
+              contentStyle={{ backgroundColor: 'hsl(210, 18%, 11%)', border: '1px solid hsl(210, 14%, 20%)', borderRadius: 8, color: 'hsl(210, 10%, 88%)' }}
+              labelStyle={{ color: 'hsl(210, 10%, 88%)' }}
+              itemStyle={{ color: 'hsl(210, 10%, 88%)' }}
               formatter={(value: number, name: string) => [`${value}`, name]}
             />
           </PieChart>
@@ -266,16 +266,16 @@ function AVTabs({ videoData, audioData, hdrData }: { videoData: StatBreakdown[];
 }
 
 const SANKEY_COLORS = [
-  "hsl(201, 66%, 58%)",
-  "hsl(350, 79%, 59%)",
-  "hsl(264, 43%, 46%)",
-  "hsl(180, 50%, 42%)",
+  "hsl(145, 100%, 44%)",
+  "hsl(200, 70%, 45%)",
   "hsl(30, 90%, 52%)",
-  "hsl(330, 60%, 52%)",
-  "hsl(220, 65%, 58%)",
-  "hsl(150, 55%, 45%)",
-  "hsl(240, 50%, 60%)",
-  "hsl(15, 75%, 52%)",
+  "hsl(340, 65%, 50%)",
+  "hsl(270, 50%, 55%)",
+  "hsl(50, 85%, 50%)",
+  "hsl(170, 60%, 40%)",
+  "hsl(15, 75%, 50%)",
+  "hsl(220, 60%, 55%)",
+  "hsl(160, 50%, 45%)",
 ];
 
 function PublisherPackageSankey({ titles }: { titles: { publisher?: string | null; package_type?: string | null }[] }) {
@@ -339,7 +339,7 @@ function PublisherPackageSankey({ titles }: { titles: { publisher?: string | nul
           textAnchor={isPublisher ? "end" : "start"}
           dominantBaseline="central"
           className="text-[11px]"
-          fill="hsl(213, 27%, 84%)"
+          fill="hsl(210, 10%, 88%)"
         >
           {payload.name}
         </text>
@@ -362,9 +362,9 @@ function PublisherPackageSankey({ titles }: { titles: { publisher?: string | nul
             ${sourceX},${sourceY - linkWidth / 2}
           Z
         `}
-        fill="hsl(201, 66%, 58%)"
+        fill="hsl(145, 100%, 44%)"
         fillOpacity={0.15}
-        stroke="hsl(201, 66%, 58%)"
+        stroke="hsl(145, 100%, 44%)"
         strokeOpacity={0.3}
         strokeWidth={0.5}
       />
