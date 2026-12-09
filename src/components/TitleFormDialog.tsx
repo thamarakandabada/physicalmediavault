@@ -291,7 +291,7 @@ export function TitleFormDialog({ open, onOpenChange, editTitle, parentId, hasCh
                       className="w-16 h-20 object-cover rounded"
                       loading="lazy"
                     />
-                    <span className="text-xs font-medium text-foreground line-clamp-2 leading-tight">
+                    <span className="text-xs font-body font-bold text-foreground line-clamp-2 leading-tight">
                       {result.title}
                     </span>
                     <span className="text-[10px] text-muted-foreground">{result.year}</span>

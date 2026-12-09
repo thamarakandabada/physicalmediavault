@@ -49,7 +49,7 @@ const Criterion = () => {
                   {/* Desktop row */}
                   <div className="hidden md:grid grid-cols-[60px_1fr_80px_1fr] gap-x-6 items-center">
                     <span className="font-mono text-gold font-bold text-sm">#{t.spine_number}</span>
-                    <span className="font-medium text-foreground text-sm truncate">
+                    <span className="font-body font-bold text-foreground text-sm truncate">
                       {t.title}
                       {t.video_quality && (
                         <span className="text-[9px] font-bold px-1 py-px rounded ml-1.5 align-middle bg-secondary text-muted-foreground">
@@ -63,7 +63,7 @@ const Criterion = () => {
                   {/* Tablet row */}
                   <div className="hidden sm:flex md:hidden items-center gap-3">
                     <span className="font-mono text-gold font-bold shrink-0 w-12 text-sm">#{t.spine_number}</span>
-                    <span className="font-medium text-foreground text-sm truncate flex-1">
+                    <span className="font-body font-bold text-foreground text-sm truncate flex-1">
                       {t.title}
                       {t.video_quality && (
                         <span className="text-[9px] font-bold px-1 py-px rounded ml-1.5 align-middle bg-secondary text-muted-foreground">
@@ -77,7 +77,7 @@ const Criterion = () => {
                   <div className="sm:hidden flex items-start gap-3">
                     <span className="font-mono text-gold font-bold shrink-0 w-12 text-sm">#{t.spine_number}</span>
                     <div className="min-w-0">
-                      <span className="font-medium text-foreground text-sm">
+                      <span className="font-body font-bold text-foreground text-sm">
                         {t.title}
                         {t.video_quality && (
                           <span className="text-[9px] font-bold px-1 py-px rounded ml-1.5 align-middle bg-secondary text-muted-foreground">

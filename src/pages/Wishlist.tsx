@@ -360,7 +360,7 @@ function WishlistCard({
 
         <h3
           className={cn(
-            "font-display text-xs font-semibold text-foreground line-clamp-2 leading-tight",
+            "font-body text-xs font-bold text-foreground line-clamp-2 leading-tight",
             item.purchased && "line-through"
           )}>
           

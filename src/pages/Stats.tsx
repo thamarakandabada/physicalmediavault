@@ -521,7 +521,7 @@ const Stats = () => {
                         <Calendar className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                         <div>
                           <span className="text-xs text-muted-foreground uppercase tracking-wider">Oldest Title</span>
-                          <p className="text-foreground font-display text-lg leading-tight mt-1">{stats.oldest.title}</p>
+                          <p className="text-foreground font-body font-bold text-lg leading-tight mt-1">{stats.oldest.title}</p>
                           <span className="text-sm text-muted-foreground">{stats.oldest.year}</span>
                         </div>
                       </div>
@@ -531,7 +531,7 @@ const Stats = () => {
                         <Calendar className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                         <div>
                           <span className="text-xs text-muted-foreground uppercase tracking-wider">Newest Title</span>
-                          <p className="text-foreground font-display text-lg leading-tight mt-1">{stats.newest.title}</p>
+                          <p className="text-foreground font-body font-bold text-lg leading-tight mt-1">{stats.newest.title}</p>
                           <span className="text-sm text-muted-foreground">{stats.newest.year}</span>
                         </div>
                       </div>
@@ -552,7 +552,7 @@ const Stats = () => {
                   {stats.longest && (
                     <div>
                       <span className="text-xs text-muted-foreground uppercase tracking-wider">Longest</span>
-                      <p className="text-foreground font-display text-lg leading-tight mt-1">{stats.longest.title}</p>
+                      <p className="text-foreground font-body font-bold text-lg leading-tight mt-1">{stats.longest.title}</p>
                       <span className="text-sm text-muted-foreground">
                         {Math.floor(stats.longest.runtime! / 60)}h {stats.longest.runtime! % 60}m ({stats.longest.runtime} min)
                       </span>
@@ -561,7 +561,7 @@ const Stats = () => {
                   {stats.shortest && (
                     <div>
                       <span className="text-xs text-muted-foreground uppercase tracking-wider">Shortest</span>
-                      <p className="text-foreground font-display text-lg leading-tight mt-1">{stats.shortest.title}</p>
+                      <p className="text-foreground font-body font-bold text-lg leading-tight mt-1">{stats.shortest.title}</p>
                       <span className="text-sm text-muted-foreground">
                         {stats.shortest.runtime! >= 60
                           ? `${Math.floor(stats.shortest.runtime! / 60)}h ${stats.shortest.runtime! % 60}m (${stats.shortest.runtime} min)`

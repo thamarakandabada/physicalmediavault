@@ -55,7 +55,7 @@ export function CollectionCard({ collection, expanded, onToggle }: Props) {
         )}
       </div>
 
-      <h3 className="font-display text-sm font-semibold text-foreground leading-tight group-hover:text-gold transition-colors">
+      <h3 className="font-body text-sm font-bold text-foreground leading-tight group-hover:text-gold transition-colors">
         {collection.title}
       </h3>
       <div className="mt-0.5 text-xs text-muted-foreground/70 flex items-center gap-1.5">

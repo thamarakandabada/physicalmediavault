@@ -50,7 +50,7 @@ export function TitleCard({ title, isOwner, onEdit, onDelete }: TitleCardProps) 
                 <span className="text-[11px] font-mono text-gold">#{title.spine_number}</span>
               )}
             </div>
-            <h3 className="font-display text-base sm:text-lg font-semibold text-foreground truncate">
+            <h3 className="font-body text-base sm:text-lg font-bold text-foreground truncate">
               {title.title}
             </h3>
             <div className="flex items-center gap-2 mt-0.5 text-xs sm:text-sm text-muted-foreground">
@@ -122,7 +122,7 @@ export function TitleCard({ title, isOwner, onEdit, onDelete }: TitleCardProps) 
                   />
                 )}
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-display text-base font-medium text-foreground truncate">
+                  <h4 className="font-body text-base font-bold text-foreground truncate">
                     {child.title}
                   </h4>
                   <div className="flex items-center gap-2 mt-0.5 text-sm text-muted-foreground">

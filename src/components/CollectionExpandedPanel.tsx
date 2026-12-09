@@ -19,7 +19,7 @@ export function CollectionExpandedPanel({ collection, isOwner, onEdit, onDelete,
   return (
     <div className="col-span-full bg-card border border-border rounded-md p-5 animate-fade-in">
       <div className="flex items-center justify-between mb-4 pb-3 border-b border-border">
-        <h4 className="font-display text-base font-semibold text-foreground">
+        <h4 className="font-body text-base font-bold text-foreground">
           {collection.title}{" "}
           <span className="text-muted-foreground font-normal">
             — {children.length} {children.length === 1 ? "title" : "titles"}
@@ -84,7 +84,7 @@ export function CollectionExpandedPanel({ collection, isOwner, onEdit, onDelete,
                     <span className="text-[10px] uppercase tracking-wider text-gold/80">Watched</span>
                   )}
                 </div>
-                <h5 className="font-display text-base font-medium text-foreground">
+                <h5 className="font-body text-base font-bold text-foreground">
                   {child.title}
                 </h5>
                 <div className="flex items-center gap-2 mt-0.5 text-sm text-muted-foreground flex-wrap">
