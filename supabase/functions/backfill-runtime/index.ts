@@ -81,13 +81,13 @@ serve(async (req) => {
         const searchTerm = `${title.title} ${title.year ?? ''}`.trim();
         const searchUrl = `https://www.blu-ray.com/search/?quicksearch=1&quicksearch_country=US&quicksearch_keyword=${encodeURIComponent(searchTerm)}&section=bluraymovies`;
 
-        const searchResp = await fetch('https://api.firecrawl.dev/v1/scrape', {
+        const searchResp = await fetch('https://api.firecrawl.dev/v2/scrape', {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${firecrawlKey}`,
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ url: searchUrl, formats: ['html'], onlyMainContent: false, waitFor: 2000 }),
+          body: JSON.stringify({ url: searchUrl, formats: ['html'], onlyMainContent: false, waitFor: 2000, proxy: 'basic' }),
         });
 
         const searchData = await searchResp.json();
@@ -107,13 +107,13 @@ serve(async (req) => {
 
         const detailUrl = hoverMatch[1].startsWith('http') ? hoverMatch[1] : `https://www.blu-ray.com${hoverMatch[1]}`;
 
-        const detailResp = await fetch('https://api.firecrawl.dev/v1/scrape', {
+        const detailResp = await fetch('https://api.firecrawl.dev/v2/scrape', {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${firecrawlKey}`,
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ url: detailUrl, formats: ['html'], onlyMainContent: false, waitFor: 2000 }),
+          body: JSON.stringify({ url: detailUrl, formats: ['html'], onlyMainContent: false, waitFor: 2000, proxy: 'basic' }),
         });
 
         const detailData = await detailResp.json();

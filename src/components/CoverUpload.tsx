@@ -34,7 +34,7 @@ export function CoverUpload({ coverUrl, onCoverChange, userId }: CoverUploadProp
 
       const { error } = await supabase.storage
         .from("title-covers")
-        .upload(path, file, { upsert: true });
+        .upload(path, file);
 
       if (error) throw error;
 

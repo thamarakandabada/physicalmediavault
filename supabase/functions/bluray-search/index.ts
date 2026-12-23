@@ -48,7 +48,7 @@ serve(async (req) => {
 
       console.log('Scraping search URL via Firecrawl:', searchUrl);
 
-      const response = await fetch('https://api.firecrawl.dev/v1/scrape', {
+      const response = await fetch('https://api.firecrawl.dev/v2/scrape', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${apiKey}`,
@@ -59,6 +59,7 @@ serve(async (req) => {
           formats: ['html'],
           onlyMainContent: false,
           waitFor: 2000,
+          proxy: 'basic',
         }),
       });
 
@@ -134,7 +135,7 @@ serve(async (req) => {
 
       console.log('Scraping detail URL via Firecrawl:', url);
 
-      const response = await fetch('https://api.firecrawl.dev/v1/scrape', {
+      const response = await fetch('https://api.firecrawl.dev/v2/scrape', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${apiKey}`,
@@ -145,6 +146,7 @@ serve(async (req) => {
           formats: ['html'],
           onlyMainContent: false,
           waitFor: 2000,
+          proxy: 'basic',
         }),
       });
 
